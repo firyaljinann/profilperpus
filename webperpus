@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LibrarySpace</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0f172a;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .blur1,
+    .blur2 {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: -1;
+    }
+
+    .blur1 {
+      width: 300px;
+      height: 300px;
+      background: rgba(0, 255, 255, 0.2);
+      top: -100px;
+      left: -100px;
+    }
+
+    .blur2 {
+      width: 350px;
+      height: 350px;
+      background: rgba(168, 85, 247, 0.2);
+      bottom: -100px;
+      right: -100px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      backdrop-filter: blur(15px);
+      background: rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav h1 {
+      font-size: 32px;
+      font-weight: bold;
+      background: linear-gradient(to right, cyan, violet);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: cyan;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 80px 8%;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 30px;
+      background: rgba(0,255,255,0.1);
+      border: 1px solid rgba(0,255,255,0.3);
+      color: cyan;
+      margin-bottom: 20px;
+    }
+
+    .hero-text h2 {
+      font-size: 70px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .gradient {
+      background: linear-gradient(to right, cyan, #60a5fa, violet);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text p {
+      color: #cbd5e1;
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 35px;
+      max-width: 600px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 30px;
+      border-radius: 18px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, cyan, #3b82f6);
+      color: white;
+      box-shadow: 0 10px 30px rgba(0,255,255,0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: white;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn:hover {
+      transform: translateY(-5px);
+    }
+
+    .hero-card {
+      flex: 1;
+      min-width: 300px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(20px);
+      border-radius: 40px;
+      padding: 25px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+
+    .hero-card img {
+      width: 100%;
+      border-radius: 30px;
+      height: 400px;
+      object-fit: cover;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .stat-box {
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 20px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat-box h3 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .about {
+      padding: 100px 8%;
+    }
+
+    .about h2 {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      color: #cbd5e1;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      max-width: 800px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 25px;
+      margin-top: 50px;
+    }
+
+    .feature {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 35px;
+      border-radius: 30px;
+      transition: 0.3s;
+      backdrop-filter: blur(15px);
+    }
+
+    .feature:hover {
+      transform: translateY(-10px);
+    }
+
+    .feature .icon {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    .feature h3 {
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+
+    .feature p {
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+
+    .cta {
+      margin: 100px 8%;
+      padding: 80px 40px;
+      border-radius: 40px;
+      background: linear-gradient(to right, rgba(0,255,255,0.15), rgba(168,85,247,0.15));
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(20px);
+    }
+
+    .cta h2 {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    .cta p {
+      color: #cbd5e1;
+      max-width: 700px;
+      margin: auto;
+      margin-bottom: 35px;
+      line-height: 1.8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.03);
+    }
+
+    @media(max-width: 900px) {
+      .hero {
+        flex-direction: column;
+      }
+
+      .hero-text h2 {
+        font-size: 50px;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blur1"></div>
+  <div class="blur2"></div>
+
+  <nav>
+    <h1>LIBRARYSPACE</h1>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#service">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <div class="badge">Website Profil Perpustakaan Modern</div>
+
+      <h2>
+        Digital Library
+        <span class="gradient">For Smart School</span>
+      </h2>
+
+      <p>
+        Website perpustakaan sekolah dengan tampilan modern, estetik, dan interaktif untuk meningkatkan literasi digital siswa.
+      </p>
+
+      <div class="buttons">
+        <button class="btn btn-primary">Explore Now</button>
+        <button class="btn btn-secondary">View Catalog</button>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1200&auto=format&fit=crop" alt="Library">
+
+      <div class="stats">
+        <div class="stat-box">
+          <h3 style="color: cyan;">5K+</h3>
+          <p>Books</p>
+        </div>
+
+        <div class="stat-box">
+          <h3 style="color: violet;">1.2K</h3>
+          <p>Students</p>
+        </div>
+
+        <div class="stat-box">
+          <h3 style="color: pink;">24/7</h3>
+          <p>Access</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>About The Library</h2>
+
+    <p>
+      Perpustakaan sekolah kini tidak hanya menjadi tempat membaca, tetapi juga pusat informasi digital yang mendukung pembelajaran modern.
+    </p>
+
+    <p>
+      Dengan website profil perpustakaan, siswa dapat mengakses informasi layanan, katalog buku, kegiatan literasi, hingga pengumuman sekolah secara online.
+    </p>
+
+    <div class="features">
+      <div class="feature">
+        <div class="icon">📚</div>
+        <h3>Book Catalog</h3>
+        <p>Koleksi buku digital dan informasi katalog.</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon">💻</div>
+        <h3>Digital Service</h3>
+        <p>Layanan online yang mudah diakses siswa.</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon">📝</div>
+        <h3>Borrowing</h3>
+        <p>Sistem peminjaman buku yang praktis.</p>
+      </div>
+
+      <div class="feature">
+        <div class="icon">✨</div>
+        <h3>Modern UI</h3>
+        <p>Tampilan estetik, clean, dan responsive.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Build Your Library Website</h2>
+
+    <p>
+      Tingkatkan citra perpustakaan sekolah dengan website modern yang menarik dan profesional.
+    </p>
+
+    <button class="btn btn-primary">Start Project</button>
+  </section>
+
+  <footer>
+    © 2026 LibrarySpace — Modern School Library Website
+  </footer>
+
+</body>
+</html>
